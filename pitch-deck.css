@@ -245,6 +245,7 @@ html:not(.print-pdf) .reveal .slides > section[hidden] {
   border-radius: 999px;
   padding: 5px 10px;
   font: 600 11px / 1 'Inter', sans-serif;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
 }
@@ -292,12 +293,12 @@ html:not(.print-pdf) .reveal .slides > section[hidden] {
    SLIDE SURFACES (PAPER vs DARK EDITORIAL BOOKENDS)
    ========================================================================== */
 
-.slide--paper {
+section.slide--paper {
   background: var(--paper);
   color: var(--ink);
 }
 
-.slide--paper::before {
+section.slide--paper::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -308,7 +309,7 @@ html:not(.print-pdf) .reveal .slides > section[hidden] {
   z-index: 0;
 }
 
-.slide--paper::after {
+section.slide--paper::after {
   content: "";
   position: absolute;
   right: -75px;
@@ -321,12 +322,12 @@ html:not(.print-pdf) .reveal .slides > section[hidden] {
   z-index: 0;
 }
 
-.slide--dark {
+section.slide--dark {
   background: var(--ink);
   color: var(--paper);
 }
 
-.slide--dark::after {
+section.slide--dark::after {
   content: "";
   position: absolute;
   right: -55px;
@@ -1948,18 +1949,18 @@ html:not(.print-pdf) .reveal .slides > section[hidden] {
 }
 
 /* ==========================================================================
-   PRINT & EXPORT PDF — STRICT 7 PAGES (1280px x 720px)
+   PRINT & EXPORT PDF — STRICT 7 PAGES (1280px x 720px / 16:9)
    ========================================================================== */
 
 @page {
-  size: 1280px 720px;
+  size: 13.3333in 7.5in;
   margin: 0;
 }
 
-html.print-pdf,
-html.print-pdf body,
-html.print-pdf .reveal,
-html.print-pdf .reveal .slides {
+html.adab-export-pdf,
+html.adab-export-pdf body,
+html.adab-export-pdf .reveal,
+html.adab-export-pdf .reveal .slides {
   width: 1280px !important;
   height: auto !important;
   min-height: 0 !important;
@@ -1972,15 +1973,14 @@ html.print-pdf .reveal .slides {
   display: block !important;
 }
 
-html.print-pdf .hud-bar,
-html.print-pdf .screen-only,
-html.print-pdf .reveal > :not(.slides) {
+html.adab-export-pdf .hud-bar,
+html.adab-export-pdf .screen-only,
+html.adab-export-pdf .reveal > :not(.slides) {
   display: none !important;
 }
 
-/* Works whether Reveal has wrapped .pdf-page or sections are still direct children */
-html.print-pdf .reveal .slides > section,
-html.print-pdf .reveal .slides .pdf-page {
+html.adab-export-pdf .reveal .slides > section,
+html.adab-export-pdf .reveal .slides .pdf-page {
   position: relative !important;
   top: auto !important;
   left: auto !important;
@@ -1998,22 +1998,22 @@ html.print-pdf .reveal .slides .pdf-page {
   break-inside: avoid !important;
 }
 
-html.print-pdf .reveal .slides > section {
+html.adab-export-pdf .reveal .slides > section {
   display: flex !important;
   flex-direction: column !important;
 }
 
-html.print-pdf .reveal .slides .pdf-page {
+html.adab-export-pdf .reveal .slides .pdf-page {
   display: block !important;
 }
 
-html.print-pdf .reveal .slides > section:last-of-type,
-html.print-pdf .reveal .slides .pdf-page:last-child {
+html.adab-export-pdf .reveal .slides > section:last-of-type,
+html.adab-export-pdf .reveal .slides .pdf-page:last-child {
   page-break-after: auto !important;
   break-after: auto !important;
 }
 
-html.print-pdf .reveal .slides .pdf-page > section {
+html.adab-export-pdf .reveal .slides .pdf-page > section {
   position: relative !important;
   width: 1280px !important;
   height: 720px !important;
@@ -2031,13 +2031,13 @@ html.print-pdf .reveal .slides .pdf-page > section {
   break-after: auto !important;
 }
 
-html.print-pdf .reveal .slides section .fragment {
+html.adab-export-pdf .reveal .slides section .fragment {
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
 }
 
-html.print-pdf .reveal .slides section .svg-draw {
+html.adab-export-pdf .reveal .slides section .svg-draw {
   stroke-dashoffset: 0 !important;
   animation: none !important;
 }
@@ -2045,6 +2045,7 @@ html.print-pdf .reveal .slides section .svg-draw {
 @media print {
   html,
   body,
+  body.reveal-scroll,
   .reveal,
   .reveal .slides {
     width: 1280px !important;
@@ -2060,12 +2061,25 @@ html.print-pdf .reveal .slides section .svg-draw {
 
   .hud-bar,
   .screen-only,
-  .reveal > :not(.slides) {
+  .reveal > :not(.slides),
+  .reveal-scroll .slide-background,
+  .reveal-scroll .scrollbar {
     display: none !important;
   }
 
+  .reveal-scroll .scroll-page,
+  .reveal-scroll .scroll-page-sticky,
+  .reveal-scroll .scroll-page-content {
+    position: static !important;
+    width: 1280px !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
   .reveal .slides > section,
-  .reveal .slides .pdf-page {
+  .reveal .slides .pdf-page,
+  .reveal-scroll .scroll-page section {
     position: relative !important;
     top: auto !important;
     left: auto !important;
@@ -2083,13 +2097,15 @@ html.print-pdf .reveal .slides section .svg-draw {
     break-inside: avoid !important;
   }
 
-  .reveal .slides > section {
+  .reveal .slides > section,
+  .reveal-scroll .scroll-page section {
     display: flex !important;
     flex-direction: column !important;
   }
 
   .reveal .slides > section:last-of-type,
-  .reveal .slides .pdf-page:last-child {
+  .reveal .slides .pdf-page:last-child,
+  .reveal-scroll .scroll-page:last-of-type section {
     page-break-after: auto !important;
     break-after: auto !important;
   }
@@ -2131,5 +2147,21 @@ html.print-pdf .reveal .slides section .svg-draw {
   }
   .hud-hint {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hud-bar {
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 8px 4px 6px;
+    gap: 5px;
+  }
+  .hud-brand {
+    font-size: 11px;
+  }
+  .hud-btn {
+    padding: 5px 8px;
+    font-size: 10.5px;
   }
 }

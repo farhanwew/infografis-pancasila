@@ -1015,14 +1015,17 @@
         >
           Overview
         </button>
-        <button
+        <a
           class="hud-btn hud-btn--red"
-          type="button"
           id="btnExportPdf"
-          title="Ekspor 7 halaman 16:9 ke PDF"
+          href="Pancasila%2035_Pitch%20Deck_Kel%2016.pdf"
+          download="Pancasila 35_Pitch Deck_Kel 16.pdf"
+          target="_blank"
+          rel="noopener"
+          title="Unduh PDF 7 halaman 16:9 siap presentasi"
         >
           Export PDF
-        </button>
+        </a>
         <span class="hud-hint">← → · Space · O · H</span>
       </div>
     </nav>
@@ -1046,26 +1049,16 @@
           hudChevron.textContent = hudCollapsed ? "›" : "‹";
         }
 
-        function exportPdf() {
-          var orig = document.title;
-          document.title = "Pancasila 35_Pitch Deck_Kel 16";
-          document.documentElement.classList.add("print-pdf", "adab-printing");
-          window.addEventListener("afterprint", function restore() {
-            document.title = orig;
-            if (!window.location.search.includes("print-pdf") && !window.location.search.includes("export=pdf")) {
-              document.documentElement.classList.remove("print-pdf", "adab-printing");
-            }
-            window.removeEventListener("afterprint", restore);
-          });
-          window.print();
+        if (window.innerWidth <= 560) {
+          setHudCollapsed(true);
         }
 
         window.addEventListener("beforeprint", function () {
-          document.documentElement.classList.add("print-pdf", "adab-printing");
+          document.documentElement.classList.add("print-pdf");
         });
         window.addEventListener("afterprint", function () {
           if (!window.location.search.includes("print-pdf") && !window.location.search.includes("export=pdf")) {
-            document.documentElement.classList.remove("print-pdf", "adab-printing");
+            document.documentElement.classList.remove("print-pdf");
           }
         });
 
@@ -1073,7 +1066,7 @@
         var isExportPdf = window.location.search.includes("export=pdf");
         var isPrintPdf = window.location.search.includes("print-pdf");
         if (isExportPdf) {
-          document.documentElement.classList.add("print-pdf", "adab-printing");
+          document.documentElement.classList.add("print-pdf", "adab-export-pdf");
         }
         var deck = new Reveal({
           width: 1280,
@@ -1081,7 +1074,7 @@
           margin: (isPrintPdf || isExportPdf) ? 0 : 0.03,
           minScale: 0.2,
           maxScale: 2.0,
-          center: false,
+          center: true,
           hash: true,
           controls: true,
           controlsLayout: "bottom-right",
@@ -1089,6 +1082,7 @@
           slideNumber: "c/t",
           transition: "slide",
           backgroundTransition: "fade",
+          scrollActivationWidth: null,
           fragments: !isExportPdf,
           pdfSeparateFragments: false,
           pdfMaxPagesPerSlide: 1,
@@ -1110,7 +1104,6 @@
         btnOverview.addEventListener("click", function () {
           deck.toggleOverview();
         });
-        document.getElementById("btnExportPdf").addEventListener("click", exportPdf);
 
         window.addEventListener("keydown", function (e) {
           if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
